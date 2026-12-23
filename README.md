@@ -11,13 +11,13 @@ Even “hey” works. T3Dot introduces itself and helps you decide what to sched
 
 ## One conversation, one schedule
 
-> **You** · Every morning at 9, check the open pull requests I authored on GitHub. Tell me which ones need a reply.
+> **You** · Every morning at 9, give me a brief summary of my open pull requests on GitHub.
 >
 > **T3Dot** · Hi, I'm T3Dot. I've scheduled a daily check at 9 AM Pacific. The results will go to a dedicated thread.
 >
-> **You** · Actually, weekdays at 8. And only tell me if a reviewer is waiting on me.
+> **You** · Actually, weekdays at 8. Include a link to each review.
 >
-> **T3Dot** · Updated the same check to 8 AM Pacific, Monday through Friday. It'll ask for a quiet run when nobody's waiting on you.
+> **T3Dot** · Updated the same briefing to 8 AM Pacific, Monday through Friday. I added review links.
 >
 > **You** · Pause that while I'm away.
 
@@ -29,6 +29,6 @@ T3Dot is a set of project instructions. Your selected T3 Code agent reads [the i
 
 - **No installation after cloning.** Use a T3 Code agent that loads project instructions and has access to the scheduling tools. The T3 host must be running for scheduled work. Runs use your existing model access and may count against your usage.
 - **No separate memory.** Each task holds its instructions. T3 Code stores the tasks and chat history. Nothing personal needs to be committed to this repository. Access to sources like GitHub depends on your existing connections.
-- **Quiet checks.** T3 Code can suppress a completion alert when a successful run produces no reply. Some agents always respond. A message saying “nothing new” still counts as a reply. [How quiet runs work](SCHEDULING.md#quiet-when-there-is-nothing-to-report).
+- **Quiet checks.** For “only tell me if…” requests, T3 Code can run a [gate script](SCHEDULING.md#quiet-checks) before starting the agent. If nothing matches, the thread stays untouched. When the scheduling tool can't set the gate directly, T3Dot leaves the task paused and gives you the command to save in **Settings → Scheduled tasks → Gate script**. Questions that require judgment need a concrete trigger or a regular briefing.
 
 Cloning creates no schedules. To stop a task, pause or delete it in T3 Code.
