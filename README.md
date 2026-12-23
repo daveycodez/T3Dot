@@ -1,4 +1,4 @@
-<p align="center"><img src="dot.svg" alt="" width="72"></p>
+<p align="center"><img src="favicon.svg" alt="" width="72"></p>
 <h1 align="center">T3Dot</h1>
 <p align="center">Create and change T3 Code schedules by chatting.</p>
 
