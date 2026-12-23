@@ -1,27 +1,29 @@
 <p align="center"><img src="favicon.svg" alt="" width="72"></p>
 <h1 align="center">T3Dot</h1>
-<p align="center">Create and change T3 Code schedules by chatting.</p>
+<p align="center">Find the loose ends in your work and decide which ones T3 Code should follow up on.</p>
 
 ## Get started
 
 1. Clone `https://github.com/daveycodez/T3Dot` as a project in [T3 Code](https://t3.codes).
 2. Open a chat in the project and send any message.
 
-Even “hey” works. T3Dot introduces itself and helps you decide what to schedule. If you already know what you want, ask for it in your first message.
+Even “hey” works. Invite T3Dot to explore your recent work and it will investigate leads and suggest what to follow. If you already know what you want, ask for it in your first message.
 
-## One conversation, one schedule
+## What that might look like
 
-> **You** · Every morning at 9, give me a brief summary of my open pull requests on GitHub.
+> **You** · Hey, what can you do for me?
 >
-> **T3Dot** · Hi, I'm T3Dot. I've scheduled a daily check at 9 AM Pacific. The results will go to a dedicated thread.
+> **T3Dot** · Hi, I'm T3Dot. Want me to look through your recent T3 Code threads and see what might be worth following up on?
 >
-> **You** · Actually, weekdays at 8. Include a link to each review.
+> **You** · Sure, see what you find.
 >
-> **T3Dot** · Updated the same briefing to 8 AM Pacific, Monday through Friday. I added review links.
+> **T3Dot** · You worked around the same image export bug in two apps last month. The maintainer merged a fix yesterday and tagged it for 2.4.1. The package registry still shows 2.4.0.
 >
-> **You** · Pause that while I'm away.
+> I can check the registry on weekday mornings and follow up here once 2.4.1 is available. I'll check the release notes and show you how to test both apps. Want me to set that up?
+>
+> **You** · Yes, and include the desktop app too.
 
-You can also ask for a one-time reminder, a weekly reading list or a recurring search for something surprising about a topic you love. Only the tasks you request are created.
+T3Dot proposes the check, the timing and what deserves a message. You decide what runs. Change the plan later with a message like “check weekly instead” or “pause that.”
 
 ## How it works
 
