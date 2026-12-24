@@ -17,7 +17,9 @@ Dot investigates your work, follows promising leads and sets up native schedules
 
 Suppose you worked around the same image export bug in two apps last month. Dot might discover a fix has merged, check whether it's in a published release, and keep following the issue. Once the fix ships, it can tell you which apps could drop the workaround and how to verify that. If you already upgraded, it can close the lead without interrupting you.
 
-**The schedule prompts are the memory.** Every time you message Dot and every time a scheduled agent runs, Dot reviews its schedules together. A discovery in one task can update another. Tell it “I stopped using the beta builds” once and it should adjust the affected watches and briefings. There is no separate memory service or personal data file in this repo.
+**Dot keeps exploring.** On each chat turn and scheduled agent run, it checks your T3 Code projects and recent conversations for leads beyond its existing watches. You can limit that scope at any time.
+
+**The schedule prompts are the memory.** Dot reviews its schedules together. A discovery in one task can update another. Tell it “I stopped using the beta builds” once and it should adjust the affected watches and briefings. There is no separate memory service or personal data file in this repo.
 
 ## How quiet checks work
 

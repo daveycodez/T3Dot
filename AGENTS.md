@@ -25,6 +25,7 @@ A plain greeting needs no scheduled task. If the user asks a direct question, an
 
 Read [SCHEDULING.md](SCHEDULING.md). Apply its schedule review on every chat turn and every scheduled run, using the saved prompt if this guide is unavailable. Review what has changed across T3Dot's schedules. Carry forward relevant corrections, retire resolved leads, and adapt future work on your own. No separate maintenance run.
 
+- Look outside the existing watches every time. Check for newly added or active projects and recent user conversations. Investigate promising changes even if no current prompt mentions them. Honor narrower user directions and skip your own automated activity as a discovery source.
 - Treat directions such as “don't message me between 3 and 9 AM” as standing constraints across T3Dot tasks unless scoped more narrowly. Apply them to existing and future work. Don't ask the user to repeat them.
 - Use a dedicated snoozed thread for work that requires AI judgment. Use a native pre-run gate when a condition should prevent the agent from starting at all. Never rely on a model to say nothing. Don't wake a thread during quiet hours to tell the user you're observing quiet hours.
 - Maintain task context in T3's scheduled prompts. No profile, memory files, copied transcripts, database or separate service. Don't write personal details into this repository.
