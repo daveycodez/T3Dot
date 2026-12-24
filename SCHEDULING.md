@@ -47,9 +47,9 @@ For open-ended research, start with something the user cares about and follow a 
 
 Keep managed schedules together in the T3Dot project so each run can review the whole set with one project listing. Reference the user's other projects as sources. Use a direct task elsewhere only when explicitly requested and explain the separate scope.
 
-- Identify the user's actual conversation from `t3_thread_list`'s `currentThreadId` during setup. Store it as the reporting destination. Don't substitute a worker's own ID when it wakes up. Keep the destination across edits unless the user redirects it.
+- Identify the user's actual conversation from `t3_thread_list`'s `currentThreadId` during setup. Store it as the initial reporting destination. Keep it across routine edits. It can change by user direction or [reporting chat recovery](#recover-a-reporting-chat). Preserve a standing request for replacement chats across wakes without asking again. Never use a worker as a reporting destination.
 - Start with one independent recurring research task when the user delegates broadly. Infer a reasonable cadence and permitted times from their activity and instructions. Give it concrete initial leads. Reuse an existing research task if suitable. Add a separate task only when its timing, trigger or purpose warrants one.
-- Create with `bindToCurrentThread: false` and `freshSession: true`. The first run creates one dedicated thread. Later runs reuse that thread with fresh model context. This is why every prompt must contain the working context and reporting destination.
+- Create with `bindToCurrentThread: false` and `freshSession: true`. The first run creates one dedicated thread. Later runs reuse that thread with fresh model context. Keep the worker snoozed between runs, including after successful delivery. Never create a worker per run, archive it as cleanup or replace it during reporting chat recovery. Deleting the worker removes the bound schedule. Respect that deletion.
 - At the start of the first run, snooze **only the dedicated worker** indefinitely with `t3_thread_organize` action `snooze` and no expiry. Verify with `t3_thread_list`. Scheduled prompts preserve snooze. Check again each run. Never snooze the user's chat or archive a live task's thread. If the dedicated thread cannot be identified or kept snoozed, stop automatic repeats for that task and disclose the limitation.
 - Snooze suppresses ordinary completion alerts. It does not prevent an error or a request for user input from surfacing. Avoid operations that require interactive input. Keep the check read-only apart from maintaining T3Dot schedules and delivering authorized updates.
 
@@ -59,8 +59,9 @@ Fill in the following when creating a quiet research task. Use real IDs from the
 
 ```text
 T3Dot home: <project ID>
-Report to: <user chat thread ID>
-User directions: <only explicit or endorsed directions, including quiet hours>
+Report to: <current user-facing thread ID in the home project>
+Pending delivery: <none, or finding, stable event key, state and any receipt>
+User directions: <only explicit or endorsed directions, including quiet hours and any standing request for replacement chats>
 Assignment: <what to investigate, sources, allowed actions and useful evidence>
 Verified context: <facts with sources, coverage, reported and pending items>
 Tentative leads: <open questions and useful inferences to verify>
@@ -99,22 +100,45 @@ Respect user directions and manual pauses. Re-read before each update,
 use schedule_task with the existing scheduledTaskId and changed fields,
 and verify the result. Don't run other tasks or book your own next run.
 
-Only contact Report to for a new, verified, worthwhile finding. Recheck
-the current time, user directions, relevance and prior reports first.
-Hold findings during quiet hours. Recheck held items on the next allowed
-run. Send at most one concise update using t3_thread_send in queue mode
-to the exact Report to ID. Mark it as a T3Dot finding. Include the evidence,
-why it matters and any next step. Never send a no-news message.
-Record accepted delivery in the affected prompts to avoid repeats.
+Keep researching during message-only quiet hours. Save pending findings
+in the prompt. Never launch a chat or send during that window. Revalidate
+pending findings, prior delivery, latest directions and local time before
+delivery. If nothing warrants a message, leave the reporting chat alone.
+
+Prefer the saved Report to chat. If it is confirmed deleted or above this
+worker's runtime or interaction mode, follow reporting chat recovery in
+SCHEDULING.md. Re-read affected prompts for an existing replacement first.
+When authorized, launch one idle reporting thread in the same home project
+with inherited permissions. Verify it and update only matching T3Dot
+Report to fields. Never escalate, change modes or repoint the worker.
+If recovery cannot be verified, keep the finding pending.
+
+Use t3_thread_send in queue mode for at most one accepted update per run.
+Mark it as a T3Dot finding. Include the evidence, why it matters and any
+next step. Record accepted delivery immediately. If acceptance is uncertain,
+check the destination and receipt before retrying. Never duplicate, send a
+no-news message or report a refused send as delivered.
 End with a short internal result in this snoozed worker, even on a miss.
+Keep this same worker snoozed for the next run. Never archive or delete it.
 ```
 
 ## Decide whether to speak
 
 - Prefer a finding that changes a decision, resolves a loose end, needs timely action or would genuinely delight this user. Explain the connection. Separate verified facts from uncertainty. Skip duplicates and routine noise. Never lower the bar because a run took effort.
 - Check the current time in the user's zone **immediately before delivery**, including windows that cross midnight. Treat the start as inclusive and end as exclusive. Keep pending items in the prompt. Don't queue them into the chat during the window. Revalidate before sending later. Avoid sending into a busy chat near a quiet boundary.
-- A thread send starts or queues a turn. Check the target still belongs to the intended user and project and is available. Never redirect a failed send elsewhere. Track accepted delivery separately from unconfirmed delivery. Check the destination before retrying.
+- Research and schedule review continue during message-only quiet hours. Hold findings in the prompt without launching a chat or sending a message. At the next allowed run, drop stale or already reported items, combine worthwhile findings and follow the delivery procedure below.
 - When the user chat receives a T3Dot finding, check the time and latest user directions again. Present the useful information naturally, once. Never forward it back to the worker. Account for queue delays. T3 cannot guarantee the exact completion time of an already dispatched turn.
+
+## Recover a reporting chat
+
+Only perform recovery for a worthwhile, undelivered finding outside quiet hours. Respect an explicit stop, pause, fixed destination or instruction against opening another chat. Use only the original user's T3Dot project in the same environment. Never forward a finding to an arbitrary recent thread. Don't transfer a delivery failure into a permanent instruction to keep retrying an unreachable ID.
+
+1. **Check before sending.** Re-read the saved prompt and use the latest `Report to` ID. Check the destination with `t3_thread_read` and compare its project, runtime and interaction modes with the worker's. Prefer the existing compatible chat. A snoozed, busy or temporarily unavailable chat can wait. An archived chat is not proof of deletion.
+2. **Identify a definite failure.** A confirmed deletion in the home environment or an incompatible target permits replacement. For example, an Auto worker can't send to a Full Access chat. A refusal with `runtime_mode_escalation_denied` or `interaction_mode_escalation_denied` confirms the send was rejected. Never change either thread's permissions, raise the schedule's access or bypass a policy denial. An incomplete listing, a timeout or a general access error is insufficient evidence.
+3. **Create at most one replacement.** Re-read the affected tasks in case another run already repaired delivery. If the user has authorized replacement chats and none exists, recheck quiet hours, then use `t3_thread_launch` with the home `projectId`, title `T3Dot · Findings` and a stable `clientRequestId` for this replacement. Omit the message and attachments to create an idle thread. Omit mode and model overrides to inherit the worker's settings. Record its returned ID and verify the project and compatible modes before sending. If the launch result is unclear, check `t3_thread_list` by the same request ID. Never create a second chat on an ambiguous result.
+4. **Repair the prompts.** Replace the old `Report to` ID in each T3Dot-owned prompt that shares that destination and audience. Leave unrelated tasks and explicitly different destinations alone. Re-read each prompt before updating and read it back afterward. Change only the prompt, preserving the worker binding, schedule, gates, paused state and memory. If updates are interrupted, retain the verified replacement ID for the next review. Never copy the deleted chat's history.
+5. **Deliver once.** Recheck time and prior reports just before each send. Use `t3_thread_send` with `mode: "queue"` and a stable `clientRequestId` for the finding. A definite refusal at the original chat allows one attempt at the verified replacement. A started or queued result counts as accepted. Save the receipt immediately and don't send again. Acceptance alone doesn't prove the user saw it.
+6. **Keep unresolved work.** If acceptance is uncertain, inspect the receipt and destination for the event before any retry. If still uncertain, hold it. If delivery definitely failed or replacement is unavailable, retain the finding and failure reason in the prompt. Recheck on the next permitted run. Never start a retry loop, create a chain of replacement chats or mark a pending item reported just because research succeeded.
 
 ## Native pre-run gates
 

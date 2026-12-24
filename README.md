@@ -9,7 +9,7 @@
 
 “Hi” gets you an introduction. To put Dot to work, try something like this.
 
-> Hey, look through my projects and recent conversations. Figure out what would be useful to keep an eye on. Surprise me sometimes. Don't message me between 3 AM and 9 AM.
+> Hey, look through my projects and recent conversations. Figure out what would be useful to keep an eye on. Surprise me sometimes. Don't message me between 3 AM and 9 AM. If you can no longer reach this chat, open a new one here for updates.
 
 Dot investigates your work, follows promising leads and sets up native schedules. It chooses what to check, when to check it and what deserves your attention. You can give it a specific task or change direction at any time.
 
@@ -26,7 +26,14 @@ Suppose you worked around the same image export bug in two apps last month. Dot 
 ## How quiet checks work
 
 - **When judgment is needed**, Dot researches in a reusable snoozed thread. It can update its schedules even when it finds nothing worth sending. It contacts your chat only for worthwhile findings outside quiet hours. These runs use model tokens. Failures and approval requests can still surface in T3 Code.
+- **Quiet hours apply to messages.** Research continues unless you ask it to stop. Dot saves anything worth sharing in the schedule prompt and checks it again at the next allowed run.
 - **When a simple test can skip the work**, a native Gate script can stop the run before an agent starts. A skipped run uses no model tokens and does no research or schedule review. If the scheduling tool can't save the gate, Dot leaves the task paused and supplies the command for **Settings → Scheduled tasks → Gate script**.
+
+## What if my chat disappears?
+
+**Reporting chat.** If you delete it or switch it to a higher access mode than the worker's, Dot can [open a replacement](SCHEDULING.md#recover-a-reporting-chat) in the same project. The last sentence of the example above gives standing permission. Dot waits until it has news and quiet hours have ended. It keeps its existing permissions, updates affected schedules and saves any undelivered findings for later.
+
+**Research thread.** Each recurring research schedule reuses one entry under Snoozed. Each run gets fresh model context in that same thread. Keep it snoozed. [T3 Code's thread rules](https://github.com/pingdotgg/t3code/blob/main/docs/user/project-settings.md#scheduled-tasks-and-webhooks) mean archiving the worker causes runs to fail and deleting it removes the bound schedule and its saved prompt. Pause the schedule in Settings for a temporary break.
 
 ## What's installed
 
