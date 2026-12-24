@@ -9,7 +9,7 @@
 
 “Hi” gets you an introduction. To put Dot to work, try something like this.
 
-> Hey, look through my projects and recent conversations. Figure out what would be useful to keep an eye on. Surprise me sometimes. Don't message me between 3 AM and 9 AM. If you can no longer reach this chat, open a new one here for updates.
+> Hey, look through my projects and recent conversations. Figure out what would be useful to keep an eye on. Surprise me sometimes. Don't message me between 3 AM and 9 AM.
 
 Dot investigates your work, follows promising leads and sets up native schedules. It chooses what to check, when to check it and what deserves your attention. You can give it a specific task or change direction at any time.
 
@@ -39,7 +39,7 @@ Changing a chat to Auto later leaves an existing Full Access schedule unchanged.
 
 ## What if my chat disappears?
 
-**Reporting chat.** Settle it to keep getting updates in the same conversation. Archive it to start fresh. With the standing permission in the example above, Dot leaves the archived chat alone and [opens one replacement](SCHEDULING.md#recover-a-reporting-chat) in the same project when it has a finding or reminder to share outside quiet hours. The new chat opens with the update as its first message. The same rule applies if you delete the chat or switch it to a higher access mode than the worker's. Dot keeps the worker's existing permissions, updates affected schedules and saves any undelivered findings for later.
+**Reporting chat.** Settle it to keep getting updates in the same conversation. Archive it to start fresh. By default, Dot leaves the archived chat alone and [opens one replacement](SCHEDULING.md#recover-a-reporting-chat) in the same project when it has a finding or reminder to share outside quiet hours. The new chat opens with the update as its first message. The same rule applies if you delete the chat or switch it to a higher access mode than the worker's. Dot keeps the worker's existing permissions, updates affected schedules and saves any undelivered findings for later. You can tell Dot to use only a specific chat or never open a new one.
 
 **Keep the research thread even when it's in Settled.** The worker starts with the schedule's title. Each schedule reuses one worker thread with fresh model context. The worker and reporting chat can refresh their own titles to reflect the current topic. The schedule name stays the same. It stays in **Working** during research, moves briefly to **Snoozed** at the end, then goes to **Settled**. The next run wakes the same thread. [Deleting the worker deletes its schedule and saved memory. Archiving it breaks future runs.](https://github.com/pingdotgg/t3code/blob/main/docs/user/project-settings.md#scheduled-tasks-and-webhooks) For a temporary break, pause the schedule in **Settings → Scheduled tasks**.
 

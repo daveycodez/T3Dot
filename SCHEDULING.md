@@ -56,7 +56,7 @@ Prefer **Auto** with default interaction mode throughout. With the schedule, wor
 
 Keep managed schedules together in the T3Dot project so each run can review the whole set with one project listing. Reference the user's other projects as sources. Use a direct task elsewhere only when explicitly requested and explain the separate scope.
 
-- Identify the user's actual conversation from `t3_thread_list`'s `currentThreadId` during setup. Store it as the initial reporting destination. Keep it across routine edits. It can change by user direction or [reporting chat recovery](#recover-a-reporting-chat). Preserve a standing request for replacement chats across wakes without asking again. Never use a worker as a reporting destination.
+- Identify the user's actual conversation from `t3_thread_list`'s `currentThreadId` during setup. Store it as the initial reporting destination. Keep it across routine edits. It can change by user direction or [reporting chat recovery](#recover-a-reporting-chat). Recovery is the default for ongoing updates. Preserve explicit delivery restrictions across wakes. Never use a worker as a reporting destination.
 - Start with one independent recurring research task when the user delegates broadly. Infer a reasonable cadence and permitted times from their activity and instructions. Give it concrete initial leads. Reuse an existing research task if suitable. Add a separate task only when its timing, trigger or purpose warrants one.
 - Create with `bindToCurrentThread: false` and `freshSession: true`. The first run creates one dedicated thread. Later runs wake that same thread with fresh model context. Never create a worker per run, archive it as cleanup or replace it during reporting chat recovery. Deleting the worker removes the bound schedule. Respect that deletion.
 - **Working.** Verify that the current thread is the dedicated worker before acting. Leave it visible throughout research, any permitted delivery, and saving and verifying schedule updates, including held findings or receipts. If identity is uncertain, leave thread state alone and disclose the limitation.
@@ -83,7 +83,7 @@ Fill in the following when creating a quiet research task. Use real IDs from the
 T3Dot home: <project ID>
 Report to: <current user-facing thread ID in the home project>
 Pending delivery: <none, or the update with its stable event key, state and any receipt>
-User directions: <only explicit or endorsed directions, including quiet hours and any standing request for replacement chats>
+User directions: <only explicit or endorsed directions, including quiet hours and any delivery restrictions>
 Assignment: <what to investigate, sources, allowed actions and useful evidence>
 Verified context: <facts with sources, coverage, last contact and reason, pending items>
 Tentative leads: <open questions and useful inferences to verify>
@@ -148,10 +148,11 @@ delivery. If nothing warrants a message, leave the reporting chat alone.
 Prefer the saved Report to chat, even if settled. If it is confirmed
 archived, deleted or above this worker's runtime or interaction mode,
 follow reporting chat recovery in SCHEDULING.md. Leave archived chats
-archived. A standing request to open a new chat when this one is unreachable
-covers archiving. Re-read affected prompts for an existing replacement first.
+archived. Recovery is automatic unless the user opted out, paused updates
+or limited them to a specific chat. Respect those limits and hold pending
+items. Re-read affected prompts for an existing replacement first.
 Prepare the complete update before delivery. For an existing compatible
-chat, use t3_thread_send in queue mode. For an authorized replacement,
+chat, use t3_thread_send in queue mode. For a replacement,
 use t3_thread_launch once with the home projectId, a descriptive title,
 the complete update in message and a stable clientRequestId. Inherit
 permissions. Never create an empty chat. Launching with the update counts
@@ -187,13 +188,13 @@ Never archive or delete it.
 
 ## Recover a reporting chat
 
-Only perform recovery for a worthwhile, undelivered finding or reminder outside quiet hours. Respect an explicit stop, pause, fixed destination or instruction against opening another chat. Use only the original user's T3Dot project in the same environment. Never forward a finding to an arbitrary recent thread. Don't transfer a delivery failure into a permanent instruction to keep retrying an unreachable ID.
+Recover automatically for ongoing updates. The user needs no special setup phrase. Treat this as operating guidance and never attribute it to the user. Only perform recovery for a worthwhile, undelivered finding or reminder outside quiet hours. Respect an explicit stop, pause, fixed destination or instruction against opening another chat. Use only the original user's T3Dot project in the same environment. Never forward a finding to an arbitrary recent thread. Don't transfer a delivery failure into a permanent instruction to keep retrying an unreachable ID.
 
 1. **Check before sending.** Re-read the saved prompt and use the latest `Report to` ID. Check the destination with `t3_thread_read` and compare its project, runtime and interaction modes with the worker's. Reuse a compatible settled chat. Wait if the user snoozed it, it's busy or it's temporarily unavailable.
-2. **Recognize an unreachable destination.** A confirmed archive (`archived: true`), deletion in the home environment or incompatible mode qualifies for replacement. A standing request to open a new chat when the old one is unreachable covers all three. Leave archived chats archived and skip sending to them. If the chat is archived between checking and sending, a definite archive refusal also qualifies. An Auto worker can't send to a Full Access chat. A refusal with `runtime_mode_escalation_denied` or `interaction_mode_escalation_denied` confirms the send was rejected. Never change either thread's permissions, raise the schedule's access or bypass a policy denial. An incomplete listing, a timeout or a general access error is insufficient evidence.
+2. **Recognize an unreachable destination.** A confirmed archive (`archived: true`), deletion in the home environment or incompatible mode qualifies for replacement. Leave archived chats archived and skip sending to them. If the chat is archived between checking and sending, a definite archive refusal also qualifies. An Auto worker can't send to a Full Access chat. A refusal with `runtime_mode_escalation_denied` or `interaction_mode_escalation_denied` confirms the send was rejected. Never change either thread's permissions, raise the schedule's access or bypass a policy denial. An incomplete listing, a timeout or a general access error is insufficient evidence.
 3. **Prepare the update first.** Finish the evidence, wording and title before opening a chat. Re-read affected prompts for an existing repair. Check the intended audience, home project, quiet hours and prior delivery immediately before either delivery path. Use a stable `clientRequestId` for each operation and reuse it for retries.
-4. **Deliver once.** For a compatible existing chat, use `t3_thread_send` with `mode: "queue"`. A started or queued result counts as accepted. Only a definite refusal or confirmed unreachable destination permits the replacement path.
-5. **Launch with the finding.** If authorized and no replacement exists, call `t3_thread_launch` once with the home `projectId`, a specific `title` and the complete user-facing update in `message`. Inherit the worker's model and permissions. Never create an empty thread. Record the returned thread and run IDs. The initial message is the delivery. Do not send it again with `t3_thread_send`. If the response is ambiguous, look up the same `clientRequestId` with `t3_thread_list` and check the thread for the initial message. Don't launch another chat or resend on uncertainty.
+4. **Deliver once.** For a compatible existing chat, use `t3_thread_send` with `mode: "queue"`. A started or queued result counts as accepted. Only the confirmed conditions in step 2 qualify for replacement.
+5. **Launch with the finding.** If no replacement exists and T3 permits the operation, call `t3_thread_launch` once with the home `projectId`, a specific `title` and the complete user-facing update in `message`. Inherit the worker's model and permissions. Never create an empty thread. Record the returned thread and run IDs. The initial message is the delivery. Do not send it again with `t3_thread_send`. If the response is ambiguous, look up the same `clientRequestId` with `t3_thread_list` and check the thread for the initial message. Don't launch another chat or resend on uncertainty.
 6. **Repair the prompts.** Verify the new chat's project and modes. Use its ID for future updates in all owned prompts sharing the old destination and audience. Re-read each prompt before writing and verify afterward. Preserve the worker binding, schedule, gates, paused state and memory. If interrupted, keep the receipt and finish repairs on the next review without repeating the update. Never copy the old chat's history.
 7. **Keep unresolved work.** Save accepted receipts immediately. Acceptance doesn't prove the user saw the update. On failure or uncertainty, preserve the pending item and reason. Recheck on the next permitted run before retrying. A later, intentional reminder is a separate message.
 
