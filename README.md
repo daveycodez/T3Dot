@@ -5,7 +5,7 @@
 ## Get started
 
 1. Clone `https://github.com/daveycodez/T3Dot` as a project in [T3 Code](https://t3.codes).
-2. Open a normal chat in the project and send any message.
+2. Open a chat in the project. We recommend **Auto** with the default interaction mode. Send any message.
 
 “Hi” gets you an introduction. To put Dot to work, try something like this.
 
@@ -23,17 +23,25 @@ Suppose you worked around the same image export bug in two apps last month. Dot 
 
 **Updating Dot.** After you pull new guidance into the T3Dot project, Dot checks its own saved prompts against it the next time it wakes. Pulling alone leaves running schedules untouched.
 
+**Dot can remind you.** If a deadline is getting close or something important is still blocked, Dot can bring it up again even when nothing has changed. Say “I don't care about that” to drop that item. Other follow-ups continue.
+
+## Can I keep everything on Auto?
+
+Yes. Create the schedule from an **Auto** chat and keep the worker and reporting chat on **Auto** too. With matching interaction modes, the worker can update its own prompt and message you. Full Access is unnecessary for either operation.
+
+Changing a chat to Auto later leaves an existing Full Access schedule unchanged. If an Auto chat can't start a manual test, use **Settings → Scheduled tasks → Run now**. The [permission guide](SCHEDULING.md#permissions) explains how to handle mismatches without losing saved context.
+
 ## How quiet checks work
 
-- **When judgment is needed**, Dot researches in a reusable snoozed thread. It can update its schedules even when it finds nothing worth sending. It contacts your chat only for worthwhile findings outside quiet hours. These runs use model tokens. Failures and approval requests can still surface in T3 Code.
+- **When judgment is needed**, Dot researches in a reusable thread visible under Working. It can update its schedules even when it finds nothing worth sending. It contacts your chat only for worthwhile findings or reminders outside quiet hours. These runs use model tokens. Failures and approval requests can still surface in T3 Code.
 - **Quiet hours apply to messages.** Research continues unless you ask it to stop. Dot saves anything worth sharing in the schedule prompt and checks it again at the next allowed run.
 - **When a simple test can skip the work**, a native Gate script can stop the run before an agent starts. A skipped run uses no model tokens and does no research or schedule review. If the scheduling tool can't save the gate, Dot leaves the task paused and supplies the command for **Settings → Scheduled tasks → Gate script**.
 
 ## What if my chat disappears?
 
-**Reporting chat.** Settle it to keep getting updates in the same conversation. Archive it to start fresh. With the standing permission in the example above, Dot leaves the archived chat alone and [opens one replacement](SCHEDULING.md#recover-a-reporting-chat) in the same project the next time it has news outside quiet hours. The same rule applies if you delete the chat or switch it to a higher access mode than the worker's. Dot keeps the worker's existing permissions, updates affected schedules and saves any undelivered findings for later.
+**Reporting chat.** Settle it to keep getting updates in the same conversation. Archive it to start fresh. With the standing permission in the example above, Dot leaves the archived chat alone and [opens one replacement](SCHEDULING.md#recover-a-reporting-chat) in the same project when it has a finding or reminder to share outside quiet hours. The new chat opens with the update as its first message. The same rule applies if you delete the chat or switch it to a higher access mode than the worker's. Dot keeps the worker's existing permissions, updates affected schedules and saves any undelivered findings for later.
 
-**Keep `T3Dot · Research & Memory` even when it's in Settled.** Each schedule reuses one worker thread with fresh model context. The worker snoozes itself at the start of each run and requests settlement when it finishes. The next run wakes the same thread. [Deleting the worker deletes its schedule and saved memory. Archiving it breaks future runs.](https://github.com/pingdotgg/t3code/blob/main/docs/user/project-settings.md#scheduled-tasks-and-webhooks) For a temporary break, pause the schedule in **Settings → Scheduled tasks**.
+**Keep the research thread even when it's in Settled.** The worker starts with the schedule's title. Each schedule reuses one worker thread with fresh model context. The worker and reporting chat can refresh their own titles to reflect the current topic. The schedule name stays the same. It stays in **Working** during research, moves briefly to **Snoozed** at the end, then goes to **Settled**. The next run wakes the same thread. [Deleting the worker deletes its schedule and saved memory. Archiving it breaks future runs.](https://github.com/pingdotgg/t3code/blob/main/docs/user/project-settings.md#scheduled-tasks-and-webhooks) For a temporary break, pause the schedule in **Settings → Scheduled tasks**.
 
 ## What's installed
 
