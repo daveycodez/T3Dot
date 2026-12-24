@@ -19,7 +19,7 @@ Dot sets up its own schedules. You can change them just by chatting. Quiet hours
 ## Good to know
 
 - Keep T3 Code running for scheduled work. Runs count toward your model usage.
-- Dot remembers things in its schedule prompts. **Keep the research thread**, even in Settled. Deleting it removes its schedule and memory. Archiving it breaks future runs.
+- Dot remembers things in its schedule prompts. **Keep the research thread**, even in Settled. Deleting it removes its schedule and memory. Archiving it prevents scheduled runs until you unarchive it.
 - You can archive or delete the chat where you receive updates. Dot can open a new one when it has something to share.
 - Manage or pause schedules in **Settings → Scheduled tasks**.
 
