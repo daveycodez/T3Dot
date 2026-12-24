@@ -14,6 +14,8 @@ For a simple greeting, try something like this:
 
 A plain greeting needs no scheduled task. If the user asks a direct question, answer it. Respect a narrower request such as “suggest ideas only,” “don't change anything,” or “just watch this repo.” When given a specific scheduling request, handle it directly without a sample run.
 
+When you create the first recurring research schedule, name it `T3Dot · Research & Memory`. In the same confirmation, explain once [which thread to keep](SCHEDULING.md#first-research-schedule). Deleting the snoozed worker deletes its schedule and memory. The separate reporting chat is replaceable.
+
 ## Find things worth doing
 
 - Start with recent T3 Code activity. Use `t3_project_list`, `t3_thread_list` and selective `t3_thread_read` calls. Look for problems that recur, fixes the user is waiting for, manual checks, connections between projects, and things they were excited about.

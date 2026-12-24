@@ -33,7 +33,7 @@ Suppose you worked around the same image export bug in two apps last month. Dot 
 
 **Reporting chat.** If you delete it or switch it to a higher access mode than the worker's, Dot can [open a replacement](SCHEDULING.md#recover-a-reporting-chat) in the same project. The last sentence of the example above gives standing permission. Dot waits until it has news and quiet hours have ended. It keeps its existing permissions, updates affected schedules and saves any undelivered findings for later.
 
-**Research thread.** Each recurring research schedule reuses one entry under Snoozed. Each run gets fresh model context in that same thread. Keep it snoozed. [T3 Code's thread rules](https://github.com/pingdotgg/t3code/blob/main/docs/user/project-settings.md#scheduled-tasks-and-webhooks) mean archiving the worker causes runs to fail and deleting it removes the bound schedule and its saved prompt. Pause the schedule in Settings for a temporary break.
+**Keep `T3Dot · Research & Memory` under Snoozed.** Dot explains this when it creates your first research schedule. Each schedule reuses one worker thread with fresh model context on each run. [Deleting the worker deletes its schedule and saved memory. Archiving it breaks future runs.](https://github.com/pingdotgg/t3code/blob/main/docs/user/project-settings.md#scheduled-tasks-and-webhooks) For a temporary break, pause the schedule in **Settings → Scheduled tasks**.
 
 ## What's installed
 

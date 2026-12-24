@@ -53,6 +53,14 @@ Keep managed schedules together in the T3Dot project so each run can review the 
 - At the start of the first run, snooze **only the dedicated worker** indefinitely with `t3_thread_organize` action `snooze` and no expiry. Verify with `t3_thread_list`. Scheduled prompts preserve snooze. Check again each run. Never snooze the user's chat or archive a live task's thread. If the dedicated thread cannot be identified or kept snoozed, stop automatic repeats for that task and disclose the limitation.
 - Snooze suppresses ordinary completion alerts. It does not prevent an error or a request for user input from surfacing. Avoid operations that require interactive input. Keep the check read-only apart from maintaining T3Dot schedules and delivering authorized updates.
 
+### First research schedule
+
+Set `title` to `T3Dot · Research & Memory` when creating the first recurring research task. T3 uses the task title for the worker it creates on the first run. If a separate research schedule is warranted later, append a short purpose, such as `T3Dot · Research & Memory · Releases`. Keep existing user-chosen names. Never rename the reporting chat to match the worker.
+
+After verifying creation, include this warning once in the setup reply, alongside the next run time. Use the actual task name and the user's language. Skip it on routine edits and background runs.
+
+> After the first run, keep **T3Dot · Research & Memory** under **Snoozed**. Every run reuses that thread. Deleting it deletes the schedule and its saved memory. Archiving it breaks future runs. For a break, pause it in **Settings → Scheduled tasks**. You can delete this separate reporting chat without losing the research schedule.
+
 ### Put the operating instructions in the prompt
 
 Fill in the following when creating a quiet research task. Use real IDs from the tools and concrete leads from the user's work. Preserve this behavior on every rewrite. Include the project and thread scan and the schedule review in every managed prompt, adapting the delivery method for reminders and briefings.
