@@ -31,9 +31,9 @@ Suppose you worked around the same image export bug in two apps last month. Dot 
 
 ## What if my chat disappears?
 
-**Reporting chat.** If you delete it or switch it to a higher access mode than the worker's, Dot can [open a replacement](SCHEDULING.md#recover-a-reporting-chat) in the same project. The last sentence of the example above gives standing permission. Dot waits until it has news and quiet hours have ended. It keeps its existing permissions, updates affected schedules and saves any undelivered findings for later.
+**Reporting chat.** Settle it to keep getting updates in the same conversation. Archive it to start fresh. With the standing permission in the example above, Dot leaves the archived chat alone and [opens one replacement](SCHEDULING.md#recover-a-reporting-chat) in the same project the next time it has news outside quiet hours. The same rule applies if you delete the chat or switch it to a higher access mode than the worker's. Dot keeps the worker's existing permissions, updates affected schedules and saves any undelivered findings for later.
 
-**Keep `T3Dot · Research & Memory` under Snoozed.** Dot explains this when it creates your first research schedule. Each schedule reuses one worker thread with fresh model context on each run. [Deleting the worker deletes its schedule and saved memory. Archiving it breaks future runs.](https://github.com/pingdotgg/t3code/blob/main/docs/user/project-settings.md#scheduled-tasks-and-webhooks) For a temporary break, pause the schedule in **Settings → Scheduled tasks**.
+**Keep `T3Dot · Research & Memory` even when it's in Settled.** Each schedule reuses one worker thread with fresh model context. The worker snoozes itself at the start of each run and requests settlement when it finishes. The next run wakes the same thread. [Deleting the worker deletes its schedule and saved memory. Archiving it breaks future runs.](https://github.com/pingdotgg/t3code/blob/main/docs/user/project-settings.md#scheduled-tasks-and-webhooks) For a temporary break, pause the schedule in **Settings → Scheduled tasks**.
 
 ## What's installed
 
