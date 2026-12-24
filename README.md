@@ -1,36 +1,31 @@
 <p align="center"><img src="favicon.svg" alt="" width="72"></p>
 <h1 align="center">T3Dot</h1>
-<p align="center">Find the loose ends in your work and decide which ones T3 Code should follow up on.</p>
+<p align="center">A proactive assistant that lives in T3 Code.</p>
 
 ## Get started
 
 1. Clone `https://github.com/daveycodez/T3Dot` as a project in [T3 Code](https://t3.codes).
-2. Open a chat in the project and send any message.
+2. Open a normal chat in the project and send any message.
 
-Even “hey” works. Invite T3Dot to explore your recent work and it will investigate leads and suggest what to follow. If you already know what you want, ask for it in your first message.
+“Hi” gets you an introduction. To put Dot to work, try something like this.
 
-## What that might look like
+> Hey, look through my projects and recent conversations. Figure out what would be useful to keep an eye on. Surprise me sometimes. Don't message me between 3 AM and 9 AM.
 
-> **You** · Hey, what can you do for me?
->
-> **T3Dot** · Hi, I'm T3Dot. Want me to look through your recent T3 Code threads and see what might be worth following up on?
->
-> **You** · Sure, see what you find.
->
-> **T3Dot** · You worked around the same image export bug in two apps last month. The maintainer merged a fix yesterday and tagged it for 2.4.1. The package registry still shows 2.4.0.
->
-> I can check the registry on weekday mornings and follow up here once 2.4.1 is available. I'll check the release notes and show you how to test both apps. Want me to set that up?
->
-> **You** · Yes, and include the desktop app too.
+Dot investigates your work, follows promising leads and sets up native schedules. It chooses what to check, when to check it and what deserves your attention. You can give it a specific task or change direction at any time.
 
-T3Dot proposes the check, the timing and what deserves a message. You decide what runs. Change the plan later with a message like “check weekly instead” or “pause that.”
+## What happens next
 
-## How it works
+Suppose you worked around the same image export bug in two apps last month. Dot might discover a fix has merged, check whether it's in a published release, and keep following the issue. Once the fix ships, it can tell you which apps could drop the workaround and how to verify that. If you already upgraded, it can close the lead without interrupting you.
 
-T3Dot is a set of project instructions. Your selected T3 Code agent reads [the introduction](AGENTS.md) and [the scheduling guide](SCHEDULING.md), then uses T3 Code's built-in scheduling tools. You can inspect and edit the results in **Settings → Scheduled tasks**.
+**The schedule prompts are the memory.** Every time you message Dot and every time a scheduled agent runs, Dot reviews its schedules together. A discovery in one task can update another. Tell it “I stopped using the beta builds” once and it should adjust the affected watches and briefings. There is no separate memory service or personal data file in this repo.
 
-- **No installation after cloning.** Use a T3 Code agent that loads project instructions and has access to the scheduling tools. The T3 host must be running for scheduled work. Runs use your existing model access and may count against your usage.
-- **No separate memory.** Each task holds its instructions. T3 Code stores the tasks and chat history. Nothing personal needs to be committed to this repository. Access to sources like GitHub depends on your existing connections.
-- **Quiet checks.** For “only tell me if…” requests, T3 Code can run a [gate script](SCHEDULING.md#quiet-checks) before starting the agent. If nothing matches, the thread stays untouched. When the scheduling tool can't set the gate directly, T3Dot leaves the task paused and gives you the command to save in **Settings → Scheduled tasks → Gate script**. Questions that require judgment need a concrete trigger or a regular briefing.
+## How quiet checks work
 
-Cloning creates no schedules. To stop a task, pause or delete it in T3 Code.
+- **When judgment is needed**, Dot researches in a reusable snoozed thread. It can update its schedules even when it finds nothing worth sending. It contacts your chat only for worthwhile findings outside quiet hours. These runs use model tokens. Failures and approval requests can still surface in T3 Code.
+- **When a simple test can skip the work**, a native Gate script can stop the run before an agent starts. A skipped run uses no model tokens and does no research or schedule review. If the scheduling tool can't save the gate, Dot leaves the task paused and supplies the command for **Settings → Scheduled tasks → Gate script**.
+
+## What's installed
+
+The project contains [agent instructions](AGENTS.md), a [scheduling guide](SCHEDULING.md), this README and an icon. Use a T3 Code agent that reads project instructions and has the native thread and scheduling tools. T3 Code supplies the model, permissions and task storage. Your T3 host must be running for scheduled work.
+
+Cloning alone starts nothing. You can inspect, edit or pause tasks in **Settings → Scheduled tasks**. Scheduled work and chat updates can count against your model usage.
