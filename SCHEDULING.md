@@ -43,6 +43,13 @@ For open-ended research, start with something the user cares about and follow a 
 - Record coverage separately from highlights. A short list of noteworthy items can't stand in for the full set. Keep a compact, reproducible comparison in the prompt, using stable IDs or a reliable source cursor as appropriate.
 - On incomplete access, rate limits or unresolved gaps, label coverage partial. Preserve the previous reliable baseline and retry the gap next time. If the first scan was incomplete, say so. Reconcile pre-existing items before announcing anything as new.
 
+### Follow fixes for watched issues
+
+- At setup, check each watched issue's linked pull requests, timeline cross-references and comments for proposed fixes by any author. Do the same for newly watched issues and backfill existing watches that only tracked the user's own work. Include proposals that predate the first scan.
+- Read the candidate PR to verify it addresses the reported behavior. A mention alone is weak evidence. Save the issue and PR IDs together, with the latest relevant status. Keep these links separate from counts of the user's own PRs.
+- On later runs, check for new references and revisit known fixes directly, even if the issue is unchanged or was closed in favor of an open PR. Track reviews, requests for testing, closure without merging, replacement fixes and releases as relevant. If coverage is partial, record where to resume.
+- Flag a credible fix the user hasn't heard about when it matters, even if it was already open at setup. Link the evidence, distinguish proposed, merged and released fixes, and note any gaps in testing on the user's platform. Check prior reports before sending.
+
 ## Permissions
 
 Prefer **Auto** with default interaction mode throughout. With the schedule, worker and reporting chat all on Auto, the worker can maintain its schedule and send findings to the chat. Keep the user's chosen settings and respect any stricter policy.
@@ -126,6 +133,11 @@ A project connection is optional. Never pursue novelty for its own sake.
 For complete watches, exhaust pagination, check caps, deduplicate and
 reconcile totals and missing IDs. Mark gaps partial and keep the last
 complete baseline until resolved. Never mistake missing items for closures.
+For watched issues, check linked PRs, cross-references and comments for
+fixes by any author. Backfill issues never checked for existing fixes.
+Verify each match, save issue and PR IDs together and follow the PR
+directly even if the issue goes quiet or closes. Distinguish a proposal
+from a merge or release. Check what the user has already heard.
 
 Before deciding whether to report, compare the findings with every managed
 prompt. Update affected facts, priorities, pending items and future work.
