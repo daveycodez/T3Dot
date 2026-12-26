@@ -7,8 +7,8 @@ T3Dot explores your projects and conversations, follows up on loose ends, and br
 ## Get started
 
 1. Clone `https://github.com/daveycodez/T3Dot` as a project in [T3 Code](https://t3.codes).
-2. Use **Auto** for everything.
-3. Open a chat and send any message.
+2. Open a chat and choose **Auto** under **Permissions** in the model picker. Use it throughout.
+3. Send any message.
 
 “Hi” gets you an introduction. To put T3Dot to work, try this.
 
@@ -18,7 +18,7 @@ T3Dot sets up its own schedules. You can change them just by chatting. Quiet hou
 
 ## Good to know
 
-- Keep T3 Code running for scheduled work. Runs count toward your model usage.
+- Keep T3 Code running for scheduled work. Runs count toward your model usage. [Some providers](SCHEDULING.md#permissions) may pause for approval even on Auto.
 - T3Dot remembers things in its schedule prompts. **Keep the research thread**, even in Settled. Deleting it removes its schedule and memory. Archiving it prevents scheduled runs until you unarchive it.
 - You can archive or delete the chat where you receive updates. T3Dot can open a new one when it has something to share.
 - Manage or pause schedules in **Settings → Scheduled tasks**.
